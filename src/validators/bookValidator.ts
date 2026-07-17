@@ -21,3 +21,19 @@ export const getBookSchema = z.object({
   }),
 });
 
+export const getBooksSchema = z.object({
+  query: z.object({
+    page: z.string()
+      .optional()
+      .refine((val) => !val || (!isNaN(Number(val)) && Number(val) > 0), {
+        message: "Page must be a positive integer",
+      }),
+    limit: z.string()
+      .optional()
+      .refine((val) => !val || (!isNaN(Number(val)) && Number(val) > 0), {
+        message: "Limit must be a positive integer",
+      }),
+  }),
+});
+
+

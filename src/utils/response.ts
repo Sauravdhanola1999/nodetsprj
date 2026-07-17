@@ -1,10 +1,22 @@
 import { Response } from "express";
 import { ApiResponse } from "../interfaces/apiResponse";
 
-export const sendSuccess = <T>(res: Response, message: string, data?: T, statusCode = 200): Response => {
+export const sendSuccess = <T>(
+  res: Response,
+  message: string,
+  data?: T,
+  statusCode = 200,
+  pagination?: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  }
+): Response => {
   return res.status(statusCode).json({
     success: true,
     message,
+    ...pagination,
     data,
   } as ApiResponse<T>);
 };

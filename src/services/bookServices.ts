@@ -1,9 +1,13 @@
 import { Book, IBook } from "../models/Book";
 
 export class BookService {
-  async getBooks(): Promise<IBook[]> {
-    const books = await Book.find();
-    return books;
+  async getBooks(page: number, limit: number): Promise<{ books: IBook[]; total: number }> {
+    const skip = (page - 1) * limit;
+    const [books, total] = await Promise.all([
+      Book.find().skip(skip).limit(limit),
+      Book.countDocuments(),
+    ]);
+    return { books, total };
   }
 
   async createBook(data: Partial<IBook>): Promise<IBook> {

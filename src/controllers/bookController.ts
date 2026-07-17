@@ -9,8 +9,24 @@ export class BookController {
   private bookService = new BookService();
 
   getBooks = catchAsync(async (req: Request, res: Response): Promise<void> => {
-    const books = await this.bookService.getBooks();
-    sendSuccess<IBook[]>(res, "Books retrieved successfully", books, 200);
+    const page = parseInt(req.query.page as string || "1", 10);
+    const limit = parseInt(req.query.limit as string || "10", 10);
+
+    const { books, total } = await this.bookService.getBooks(page, limit);
+    const totalPages = Math.ceil(total / limit);
+
+    sendSuccess<IBook[]>(
+      res,
+      "Books retrieved successfully",
+      books,
+      200,
+      {
+        page,
+        limit,
+        total,
+        totalPages,
+      }
+    );
   });
 
   createBook = catchAsync(
