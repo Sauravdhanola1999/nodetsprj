@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "module": "commonjs",
+    "target": "esnext",
+    "types": [],
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true
+  }
+}
