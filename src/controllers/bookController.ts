@@ -54,5 +54,12 @@ export class BookController {
       sendSuccess<IBook>(res, "Book retrieved successfully", book, 200);
     },
   );
+
+  deleteBook = catchAsync(
+    async (req: Request, res: Response):Promise<void>=> {
+          const book = await this.bookService.deleteBook(req.params.id as string);
+       sendSuccess<IBook>(res, "Book deleted successfully", book, 200);
+    }
+  )
 }
 
